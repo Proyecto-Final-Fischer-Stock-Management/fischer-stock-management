@@ -17,6 +17,7 @@ const upload = multer({
 router.get("/dashboard/stats", (req, res) => {});
 router.get("/dashboard/visits", (req, res) => {});
 
+// Get one user
 router.get("/accounts/user/:id", async (req, res, next) => {
   try {
     const user = await service.UGettingOneProcess(req.params.id);
@@ -26,15 +27,17 @@ router.get("/accounts/user/:id", async (req, res, next) => {
   }
 });
 
-router.get("/accounts/users/:id", async (req, res, next) => {
+// Get all users except me
+router.get("/accounts/users", async (req, res, next) => {
   try {
-    const users = await service.UGettingAllProcess(req.params.id);
+    const users = await service.UGettingAllProcess(req.user.id);
     return res.status(200).send({ users });
   } catch (error) {
     next(error);
   }
 });
 
+// Create a user
 router.post("/accounts/user", async (req, res, next) => {
   try {
     const { completeName, email, role, password } = req.body;
@@ -50,6 +53,7 @@ router.post("/accounts/user", async (req, res, next) => {
   }
 });
 
+// Modify a user
 router.put("/accounts/user", async (req, res, next) => {
   try {
     const { id, completeName, email, role, password } = req.body;
@@ -66,6 +70,7 @@ router.put("/accounts/user", async (req, res, next) => {
   }
 });
 
+// Delete a user
 router.delete("/accounts/user", async (req, res, next) => {
   try {
     if (Number(req.body.id) === Number(req.user.id)) {
@@ -80,6 +85,7 @@ router.delete("/accounts/user", async (req, res, next) => {
   }
 });
 
+// Get all products
 router.get("/stock/products", async (req, res, next) => {
   try {
     const info = await service.PGettingAllProcess();
@@ -89,6 +95,7 @@ router.get("/stock/products", async (req, res, next) => {
   }
 });
 
+// Get one product
 router.get("/stock/product/:fischerCode", async (req, res, next) => {
   try {
     const info = await service.PGettingOneProcess(req.params.fischerCode);
@@ -99,6 +106,7 @@ router.get("/stock/product/:fischerCode", async (req, res, next) => {
   }
 });
 
+// Get same product image (separatedly)
 router.get("/stock/product/:fischerCode/image", async (req, res, next) => {
   try {
     const product = await service.PGettingOneProcess(req.params.fischerCode);
@@ -111,6 +119,7 @@ router.get("/stock/product/:fischerCode/image", async (req, res, next) => {
   }
 });
 
+// Product characteristics in aa function
 function readProduct(req) {
   const {
     fischerCode,
@@ -134,6 +143,7 @@ function readProduct(req) {
   };
 }
 
+// Create product
 router.post(
   "/stock/product",
   upload.single("productPicture"),
@@ -147,6 +157,7 @@ router.post(
   },
 );
 
+// Modify a product
 router.put(
   "/stock/product",
   upload.single("productPicture"),
@@ -160,6 +171,7 @@ router.put(
   },
 );
 
+// Delete a product
 router.delete("/stock/product", async (req, res, next) => {
   try {
     const result = await service.PDeletionProcess(req.body.fischerCode);

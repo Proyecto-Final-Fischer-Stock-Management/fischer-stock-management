@@ -1,11 +1,9 @@
 import { apiRequest } from "../../../../services/apiClient";
 import type { Account, UserFormData } from "../../../../types/user";
 
-// Cambiar que el admin no mand su ID (ya esta en el token)
-
-export async function GetUsers(adminId: string, token: string) {
+export async function GetUsers(token: string) {
   const response = await apiRequest<{ users: Account[] }>(
-    `/administrator/accounts/users/${adminId}`,
+    `/administrator/accounts/users`,
     { token },
   );
   return response.users;

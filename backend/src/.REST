@@ -17,7 +17,8 @@ GET http://localhost:4306/administrator/accounts/user/1
 Content-Type: application/json
 
 ### Get all users
-GET http://localhost:4306/administrator/accounts/users/1
+GET http://localhost:4306/administrator/accounts/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6IlN0b2NrbWFuIiwiaWF0IjoxNzk3OTY2NTY4LCJleHAiOjE3OTc5Njc3Njh9.6qq8VzNy7RtT5ZSSzY84BJDqw0Ut5_u-y1UtfWs4WoQ
 
 ### Create a user
 POST http://localhost:4306/administrator/accounts/user
