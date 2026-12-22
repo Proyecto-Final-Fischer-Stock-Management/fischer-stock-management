@@ -1,4 +1,4 @@
-import { CreateStock } from "./automaticRepository.js";
+import { CreateStock, ModifyStock } from "./automaticRepository.js";
 
 export async function SCreationProcess(
   productId,
@@ -15,4 +15,20 @@ export async function SCreationProcess(
     unitsPerCage,
   );
   return { stock };
+}
+
+export async function SModificationProcess(
+  productId,
+  sectorId,
+  minimumStock,
+  actualStock,
+  unitsPerCage,
+) {
+  const result = await ModifyStock(
+    productId,
+    sectorId,
+    minimumStock,
+    actualStock,
+    unitsPerCage,
+  );
 }
