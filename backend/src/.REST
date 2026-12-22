@@ -6,8 +6,8 @@ POST http://localhost:4306/auth/login
 Content-Type: application/json
 
 {
-  "email": "joamargu@gmail.com",
-  "password": "123123123"
+  "email": "loladoming@gmail.com",
+  "password": "123412341234"
 }
 
 # ----------------ADMINISTRATOR ROUTES--------------------------------
@@ -18,7 +18,7 @@ Content-Type: application/json
 
 ### Get all users
 GET http://localhost:4306/administrator/accounts/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Miwicm9sZSI6IlN0b2NrbWFuIiwiaWF0IjoxNzk3OTY2NTY4LCJleHAiOjE3OTc5Njc3Njh9.6qq8VzNy7RtT5ZSSzY84BJDqw0Ut5_u-y1UtfWs4WoQ
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkFkbWluaXN0cmF0b3IiLCJpYXQiOjE3OTc5Njc1NDksImV4cCI6MTc5Nzk2ODc0OX0.quSmeuUF1dvWEmzL3pIcP4hA-FMKp9jpJE3qSF5-ffk
 
 ### Create a user
 POST http://localhost:4306/administrator/accounts/user
